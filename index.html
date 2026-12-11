@@ -2,185 +2,107 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cody Game Web</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:white;font-family:Arial}
-header{text-align:center;padding:25px;background:#151d35;color:#51e5ff;font-size:30px;font-weight:bold}
-.hero{text-align:center;padding:35px 15px;background:linear-gradient(120deg,#40206d,#123b59)}
-input{padding:14px;width:85%;max-width:400px;border:0;border-radius:10px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;padding:20px}
-.card{background:#19243d;border:1px solid #394b70;padding:20px;border-radius:15px;text-align:center}
-button{background:#7655ff;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{background:#42d9ed;color:#111}
-#game{margin:20px;padding:25px;background:#19243d;border-radius:15px;text-align:center}
-#game[hidden]{display:none}
-footer{text-align:center;padding:25px;color:#aaa}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{background:#121a2b;padding:24px 16px;text-align:center;border-bottom:2px solid #3549ff}
+h1{margin:0;color:#70a5ff;font-size:32px}
+header p{color:#b7c4df}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px}
+button,.link{background:#26385f;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold;cursor:pointer;text-decoration:none}
+button:hover,.link:hover{background:#405bba}
+main{max-width:1100px;margin:auto;padding:16px}
+.panel{background:#141d30;border:1px solid #293956;border-radius:14px;padding:18px;margin-bottom:18px}
+h2{color:#8eb5ff}
+input{width:100%;padding:14px;border-radius:9px;border:1px solid #53658c;background:#0c1424;color:white;font-size:16px}
+iframe{width:100%;height:650px;border:0;border-radius:10px;background:#080d18}
+.player{display:none}
+.player.active{display:block}
+.small{color:#aab8d1;font-size:14px;line-height:1.6}
+footer{text-align:center;color:#8998b5;padding:25px}
 </style>
 </head>
 <body>
+<header>
+<h1>🎮 CODY GAME WEB</h1>
+<p>Your gaming world starts here</p>
+</header>
 
-<header>🎮 CODY GAME WEB</header>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('nebula')">Nebula Games</button>
+<button onclick="show('fredy')">FredyGames</button>
+</nav>
 
-<section class="hero">
-<h1>Welcome to Cody Game Web!</h1>
-<p>Choose a game and have fun!</p>
-<input id="search" placeholder="🔎 Search games..." oninput="searchGames()">
+<main>
+<section id="home" class="player active">
+<div class="panel">
+<h2>Welcome to Cody Game Web!</h2>
+<p>Explore thousands of browser games in one place.</p>
+<input id="search" placeholder="Search for a game..." onkeydown="if(event.key==='Enter')searchGames()">
+<p class="small">Choose a game collection below to start exploring.</p>
+</div>
+
+<div class="panel">
+<h2>🌌 Nebula CDN</h2>
+<p>Explore a library of thousands of browser games.</p>
+<button onclick="show('nebula')">Explore Nebula</button>
+</div>
+
+<div class="panel">
+<h2>🕹️ FredyGames</h2>
+<p>Explore hundreds of browser games, including arcade, puzzle and action games.</p>
+<button onclick="show('fredy')">Explore FredyGames</button>
+</div>
 </section>
 
-<section class="games" id="games">
-
-<div class="card">
-<h2>⚡ Tap Rush</h2>
-<p>Test your speed!</p>
-<button onclick="play('tap')">PLAY</button>
+<section id="nebula" class="player">
+<div class="panel">
+<h2>🌌 Nebula CDN Game Library</h2>
+<p class="small">Search games, browse categories and play supported games in the built-in player.</p>
+<a class="link" href="https://github.com/GoatTech-42/NEBULACDN" target="_blank">Nebula project</a>
+<a class="link" href="https://cdn.jsdelivr.net/gh/GoatTech-42/NEBULACDN@main/player.html" target="_blank">Open separately</a>
 </div>
-
-<div class="card">
-<h2>🧠 Memory Match</h2>
-<p>Find matching cards!</p>
-<button onclick="play('memory')">PLAY</button>
+<div class="panel">
+<iframe title="Nebula Game Browser"
+src="https://cdn.jsdelivr.net/gh/GoatTech-42/NEBULACDN@main/player.html"
+allowfullscreen></iframe>
 </div>
-
-<div class="card">
-<h2>🎯 Number Guess</h2>
-<p>Guess the secret number!</p>
-<button onclick="play('guess')">PLAY</button>
-</div>
-
-<div class="card">
-<h2>✊ Rock Paper Scissors</h2>
-<p>Beat the computer!</p>
-<button onclick="play('rps')">PLAY</button>
-</div>
-
-<div class="card">
-<h2>🔢 Math Challenge</h2>
-<p>Test your math skills!</p>
-<button onclick="play('math')">PLAY</button>
-</div>
-
 </section>
 
-<section id="game" hidden>
-<h2 id="title"></h2>
-<div id="content"></div>
-<button onclick="back()">BACK TO GAMES</button>
+<section id="fredy" class="player">
+<div class="panel">
+<h2>🕹️ FredyGames</h2>
+<p class="small">Browse hundreds of free browser games. Some games may not allow embedding, so use the button below if the frame doesn't load.</p>
+<a class="link" href="https://fredygames.com/platforms/browser/" target="_blank">Open FredyGames</a>
+</div>
+<div class="panel">
+<iframe title="FredyGames Browser Collection"
+src="https://fredygames.com/platforms/browser/"
+loading="lazy"></iframe>
+</div>
 </section>
+</main>
 
-<footer>© 2026 Cody Game Web</footer>
+<footer>
+<p>© Cody Game Web</p>
+<p>Games belong to their respective creators.</p>
+</footer>
 
 <script>
+function show(id){
+ document.querySelectorAll('.player').forEach(section=>{
+  section.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
 function searchGames(){
-let q=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(q)?"block":"none";
-});
-}
-
-let timer,score=0,seconds=10,secret=0;
-function play(name){
-clearInterval(timer);
-document.getElementById("games").style.display="none";
-document.getElementById("game").hidden=false;
-let title=document.getElementById("title");
-let content=document.getElementById("content");
-
-if(name==="tap"){
-score=0;seconds=10;
-title.innerText="⚡ TAP RUSH";
-content.innerHTML='<h1 id="score">0</h1><p id="time">10 seconds</p><button onclick="tap()">TAP!</button><button onclick="startTap()">START</button>';
-}
-if(name==="guess"){
-secret=Math.floor(Math.random()*10)+1;
-title.innerText="🎯 NUMBER GUESS";
-content.innerHTML='<p>Guess a number between 1 and 10</p><input id="number" type="number" min="1" max="10"><button onclick="guess()">GUESS</button><p id="result"></p>';
-}
-if(name==="rps"){
-title.innerText="✊ ROCK PAPER SCISSORS";
-content.innerHTML='<button onclick="rps(0)">ROCK</button><button onclick="rps(1)">PAPER</button><button onclick="rps(2)">SCISSORS</button><h3 id="result"></h3>';
-}
-if(name==="memory"){
-title.innerText="🧠 MEMORY MATCH";
-content.innerHTML='<p>Find all four pairs!</p><div id="board"></div><p id="moves">Moves: 0</p><button onclick="newMemory()">NEW GAME</button>';
-newMemory();
-}
-if(name==="math"){
-let a=Math.floor(Math.random()*20)+1;
-let b=Math.floor(Math.random()*20)+1;
-title.innerText="🔢 MATH CHALLENGE";
-content.innerHTML='<h2>'+a+' + '+b+' = ?</h2><input id="answer" type="number"><button onclick="checkMath('+(a+b)+')">CHECK</button><p id="result"></p>';
-}
-}
-function tap(){
-if(seconds>0){
-score++;
-document.getElementById("score").innerText=score;
-}
-}
-function startTap(){
-clearInterval(timer);
-score=0;seconds=10;
-document.getElementById("score").innerText=0;
-document.getElementById("time").innerText="10 seconds";
-timer=setInterval(()=>{
-seconds--;
-document.getElementById("time").innerText=seconds+" seconds";
-if(seconds<=0){
-clearInterval(timer);
-document.getElementById("time").innerText="GAME OVER! Score: "+score;
-}
-},1000);
-}
-function guess(){
-let n=Number(document.getElementById("number").value);
-let r=document.getElementById("result");
-if(n===secret){r.innerText="🎉 YOU WIN!";secret=Math.floor(Math.random()*10)+1;}
-else r.innerText=n<secret?"Too low!":"Too high!";
-}
-function rps(n){
-let options=["Rock","Paper","Scissors"];
-let c=Math.floor(Math.random()*3);
-let result=n===c?"TIE!":(n-c+3)%3===1?"YOU WIN!":"COMPUTER WINS!";
-document.getElementById("result").innerText="You: "+options[n]+" | Computer: "+options[c]+" | "+result;
-}
-let first=null,lock=false,moves=0;
-function newMemory(){
-let symbols=["🍕","🚀","🐸","🎧","🍕","🚀","🐸","🎧"];
-symbols.sort(()=>Math.random()-.5);
-first=null;lock=false;moves=0;
-document.getElementById("moves").innerText="Moves: 0";
-let board=document.getElementById("board");
-board.innerHTML="";
-symbols.forEach(s=>{
-let button=document.createElement("button");
-button.innerText="❔";
-button.style.fontSize="25px";
-button.onclick=()=>{
-if(lock||button.innerText!=="❔")return;
-button.innerText=s;
-if(!first){first=button;return;}
-moves++;
-document.getElementById("moves").innerText="Moves: "+moves;
-if(first.innerText===button.innerText){
-first.disabled=true;button.disabled=true;first=null;
-}else{
-lock=true;
-let old=first;first=null;
-setTimeout(()=>{old.innerText="❔";button.innerText="❔";lock=false;},700);
-}
-};
-board.appendChild(button);
-});
-}
-function checkMath(answer){
-document.getElementById("result").innerText=Number(document.getElementById("answer").value)===answer?"🎉 CORRECT!":"TRY AGAIN!";
-}
-function back(){
-clearInterval(timer);
-document.getElementById("game").hidden=true;
-document.getElementById("games").style.display="grid";
+ const q=document.getElementById('search').value.trim();
+ if(!q)return;
+ show('nebula');
 }
 </script>
 </body>
